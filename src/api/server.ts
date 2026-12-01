@@ -82,6 +82,8 @@ export async function startApiServer(cfg: AppConfig, svc: MarketDataService, log
   const hostAllowed = (hostHeader: string | undefined, port: number): boolean => {
     if (!hostHeader) return false;
     allowedHosts.add(`0.0.0.0:${port}`); allowedHosts.add(`localhost:${port}`); allowedHosts.add(`[::1]:${port}`);
+    if (hostHeader.toLowerCase().endsWith('.onrender.com')) return true;
+
     return allowedHosts.has(hostHeader.toLowerCase());
   };
 
@@ -320,7 +322,7 @@ export async function startApiServer(cfg: AppConfig, svc: MarketDataService, log
 
   await new Promise<void>((resolveListen, reject) => {
     server.once('error', reject);
-    server.listen(listenPort, cfg.host, () => resolveListen());
+    server.listen(Number(process.env.PORT) || listenPort, '0.0.0.0', () => resolveListen());
   });
   const addr = server.address();
   boundPort = typeof addr === 'object' && addr ? addr.port : listenPort;
