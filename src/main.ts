@@ -1,4 +1,4 @@
-0.0.0.0import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadConfig } from './config.ts';
 import { createLogger } from './logger.ts';
