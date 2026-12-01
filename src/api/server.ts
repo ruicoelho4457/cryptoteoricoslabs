@@ -81,7 +81,7 @@ export async function startApiServer(cfg: AppConfig, svc: MarketDataService, log
   };
   const hostAllowed = (hostHeader: string | undefined, port: number): boolean => {
     if (!hostHeader) return false;
-    allowedHosts.add(`127.0.0.1:${port}`); allowedHosts.add(`localhost:${port}`); allowedHosts.add(`[::1]:${port}`);
+    allowedHosts.add(`0.0.0.0:${port}`); allowedHosts.add(`localhost:${port}`); allowedHosts.add(`[::1]:${port}`);
     return allowedHosts.has(hostHeader.toLowerCase());
   };
 
