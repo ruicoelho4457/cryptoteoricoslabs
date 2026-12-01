@@ -1,0 +1,9 @@
+# Licenças de terceiros
+- **CCXT** 4.5.91 — MIT (https://github.com/ccxt/ccxt)
+- **TradingView Lightweight Charts** 5.2.1 — Apache-2.0. O gráfico mostra a atribuição "Charting by TradingView" exigida pela licença; não a removas.
+- **ws** 8.22.1 — MIT; **esbuild** 0.28.2 — MIT; **TypeScript**, **tsx**, **vitest** — MIT/Apache-2.0 (apenas desenvolvimento).
+- **CodeMirror 6** (`@codemirror/*`) e **@lezer/highlight** — MIT; editor de scripts.
+- **Smart Money Concepts** © LuxAlgo — **CC BY-NC-SA 4.0** (https://creativecommons.org/licenses/by-nc-sa/4.0/). O indicador SMC (`src/indicators/smc.ts`, `web/src/ind-smc*.ts`, `scripts/ref/smc_ref.py` e `test/fixtures/smc.json`) é um **derivado** do script «SMC Crypto | Perfis e Correcoes» (ele próprio derivado do original da LuxAlgo): uso **não comercial**, com atribuição, e partilha nas mesmas condições. Não incluir este indicador em nada que se venda ou distribua com fins comerciais.
+- **UT Bot Alerts** — script Pine v4 da comunidade do TradingView colado pelo utilizador, **sem autor nem licença indicados**. Portado em `src/indicators/utbot.ts` para uso pessoal. Se o projeto for alguma vez distribuído, confirmar a licença/autoria do original e retirar este indicador se necessário.
+- **RSI divergence indicator** — script Pine v6 do TradingView colado pelo utilizador (RSI com divergências), **sem autor nem licença indicados no texto**. Portado em `src/indicators/rsidiv.ts` e `web/src/ind-rsidiv.ts` para uso pessoal. Se o projeto for alguma vez distribuído, confirmar a licença/autoria do original e retirar este indicador se necessário.
+- **Galaxylevel r24 — Backtest** — estratégia Pine v6 do próprio utilizador (cabeçalho: © Galaxylevel, Mozilla Public License 2.0). Portada em `src/strategies/galaxylevel-r24/` (reescrita em TypeScript). A versão só de sinais em Pine está incluída em `src/script/builtin.ts`: é código do script original com a gestão de ordens substituída, sob a MPL 2.0 do original.
