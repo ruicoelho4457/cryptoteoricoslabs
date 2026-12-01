@@ -1,0 +1,51 @@
+{
+  "name": "crypto-teoricos-labs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CRYPTO TEÓRICOS LABS — Fase 1: fundação de dados de mercado (CCXT Pro) e gráfico de velas",
+  "engines": {
+    "node": ">=26.9.0 <27"
+  },
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "start": "npm run build:web && tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit --project web",
+    "test:web": "vitest run --project web",
+    "test:live": "vitest run --project live",
+    "audit:readonly": "node scripts/audit-readonly.mjs",
+    "collector": "tsx scripts/collector-config.ts",
+    "test:all": "npm run typecheck && npm test && npm run audit:readonly && npm run test:live"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@fontsource/fira-code": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
+    "@lezer/highlight": "1.2.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ccxt": "4.5.91",
+    "lightweight-charts": "5.2.1",
+    "ws": "8.22.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/ws": "8.18.2",
+    "esbuild": "0.28.2",
+    "jsdom": "30.1.3",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "overrides": {
+    "undici": "7.30.1"
+  }
+}

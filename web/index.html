@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRYPTO TEÓRICOS LABS</title>
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Terminal de mercado crypto: velas, livro de ordens, derivados e liquidações em tempo real.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#chart">Saltar para o gráfico</a>
+
+<div class="shell" id="shell" data-markets="open" data-focus="0">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="12" width="5" height="10" rx="1.2"/><rect x="5" y="8" width="1" height="18" rx=".5"/><rect x="11.5" y="5" width="5" height="14" rx="1.2"/><rect x="13.5" y="2" width="1" height="22" rx=".5"/><rect x="20" y="9" width="5" height="9" rx="1.2"/><rect x="22" y="6" width="1" height="15" rx=".5"/></svg>
+      <h1><b>CRYPTO TEÓRICOS</b><span>LABS</span></h1>
+    </div>
+    <nav class="ex-nav" aria-label="Exchanges"><div id="ex-tabs" class="seg tabs" role="tablist" aria-label="Exchange"></div></nav>
+    <div class="spacer"></div>
+    <button class="searchbtn" type="button" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))" aria-label="Pesquisar ativos e ações (Ctrl+K)">
+      <span data-icon="search" data-size="15"></span><span class="lbl">Pesquisar em todas as exchanges</span><kbd>Ctrl K</kbd>
+    </button>
+    <div class="conn" id="conn" data-state="connecting" role="status" aria-live="polite"><i class="sdot" aria-hidden="true"></i><span id="conn-text">A ligar…</span></div>
+    <button class="ibtn" id="btn-theme" type="button" aria-label="Mudar de tema"></button>
+    <div class="pop-wrap">
+      <button class="ibtn" id="btn-settings" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Definições"><span data-icon="sliders"></span></button>
+      <div class="popover" id="settings-pop" role="dialog" aria-label="Definições" hidden>
+        <div class="set-row"><span class="set-lbl" id="lbl-theme">Tema</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-theme">
+            <button type="button" role="radio" data-theme-opt="auto" aria-checked="true">Auto</button>
+            <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Escuro</button>
+            <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Claro</button>
+          </div>
+        </div>
+        <div class="set-row"><span class="set-lbl" id="lbl-levels">Níveis do livro</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-levels">
+            <button type="button" role="radio" data-levels="8" aria-checked="false">8</button>
+            <button type="button" role="radio" data-levels="12" aria-checked="true">12</button>
+            <button type="button" role="radio" data-levels="16" aria-checked="false">16</button>
+            <button type="button" role="radio" data-levels="20" aria-checked="false">20</button>
+          </div>
+        </div>
+        <div class="set-row"><span class="set-lbl" id="lbl-cb">Paleta para daltonismo <small>azul / laranja</small></span><button type="button" class="switch" id="sw-cb" role="switch" aria-checked="false" aria-labelledby="lbl-cb"><i></i></button></div>
+        <div class="set-row"><span class="set-lbl" id="lbl-hollow">Velas ocas (altas)</span><button type="button" class="switch" id="sw-hollow" role="switch" aria-checked="false" aria-labelledby="lbl-hollow"><i></i></button></div>
+        <div class="set-row"><span class="set-lbl" id="lbl-sd">Painel do livro de ordens</span><button type="button" class="switch" id="sw-side" role="switch" aria-checked="true" aria-labelledby="lbl-sd"><i></i></button></div>
+        <div class="set-row"><span class="set-lbl" id="lbl-mk">Painel de mercados</span><button type="button" class="switch" id="sw-markets" role="switch" aria-checked="true" aria-labelledby="lbl-mk"><i></i></button></div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="panel markets" id="markets" aria-label="Mercados">
+    <div class="ph"><h2>Mercados</h2><span class="muted" id="mk-count" aria-live="off"></span></div>
+    <div class="mk-tools">
+      <label class="field-search"><span class="vh">Filtrar mercados</span><span data-icon="search" data-size="14"></span><input id="mk-search" type="search" placeholder="Filtrar (ex.: SOL)" autocomplete="off" spellcheck="false"></label>
+      <div class="seg" id="mk-types" role="group" aria-label="Tipo de mercado">
+        <button type="button" data-type="spot" aria-pressed="true">Spot</button>
+        <button type="button" data-type="swap" aria-pressed="false">Perp</button>
+        <button type="button" data-type="future" aria-pressed="false">Fut</button>
+      </div>
+      <button type="button" class="ibtn sm" id="mk-fav" aria-pressed="false" aria-label="Mostrar só favoritos" title="Só favoritos"><span data-icon="star" data-size="15"></span></button>
+    </div>
+    <div class="mk-quotes" id="mk-quotes" role="group" aria-label="Moeda de cotação" hidden></div>
+    <div class="mk-head" id="mk-head" role="row">
+      <span></span>
+      <button type="button" data-sort="name" aria-sort="none">Par</button>
+      <span class="r">Último</span>
+      <button type="button" class="r" data-sort="change" aria-sort="none">24h</button>
+      <button type="button" class="r" data-sort="volume" aria-sort="descending">Vol (USD)</button>
+    </div>
+    <div class="mk-list" id="mk-list" role="rowgroup" aria-label="Lista de mercados"></div>
+  </aside>
+
+  <main class="center">
+    <section class="inst" aria-label="Instrumento">
+      <div class="inst-id">
+        <i class="av lg" id="hd-avatar" aria-hidden="true">B</i>
+        <div class="inst-name"><h2><b id="hd-base">—</b><span id="hd-quote"></span></h2><div class="badges" id="hd-badges"></div></div>
+        <button type="button" class="ibtn sm fav" id="hd-fav" aria-pressed="false" aria-label="Adicionar aos favoritos"><span data-icon="star" data-size="16"></span></button>
+      </div>
+      <div class="price-block">
+        <div class="last mono" id="hd-last" aria-live="off">—</div>
+        <div class="chip-chg" id="hd-chg">—</div>
+      </div>
+      <dl class="stats">
+        <div><dt>24h Máx</dt><dd class="mono" id="hd-high">—</dd></div>
+        <div><dt>24h Mín</dt><dd class="mono" id="hd-low">—</dd></div>
+        <div><dt id="hd-vol-label">Vol 24h</dt><dd class="mono" id="hd-vol">—</dd></div>
+        <div data-derivs-only hidden><dt>Mark</dt><dd class="mono" id="hd-mark">—</dd></div>
+        <div data-derivs-only hidden><dt>Index</dt><dd class="mono" id="hd-index">—</dd></div>
+        <div data-derivs-only hidden><dt>Funding / contagem</dt><dd class="mono"><span id="hd-funding">—</span> <em id="hd-funding-cd">—</em></dd></div>
+        <div data-derivs-only hidden><dt>Open interest</dt><dd class="mono" id="hd-oi">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="chart-bar">
+      <button type="button" class="ibtn sm" id="btn-markets" aria-pressed="true" aria-label="Mostrar ou ocultar a lista de mercados" title="Mercados  ["><span data-icon="panelLeft" data-size="16"></span></button>
+      <div class="seg tf" id="tf-group" role="radiogroup" aria-label="Timeframe"></div>
+      <div class="spacer"></div>
+      <div class="pop-wrap">
+        <button type="button" class="ibtn sm" id="btn-ind" aria-haspopup="dialog" aria-expanded="false" aria-label="Indicadores" title="Indicadores"><span data-icon="pulse" data-size="15"></span></button>
+        <div class="popover ind-pop" id="ind-pop" role="dialog" aria-label="Indicadores" hidden>
+          <div class="ind-head">Indicadores <small>Sobre o gráfico; os parâmetros ficam guardados.</small></div>
+          <div id="ind-list"></div>
+          <div id="ind-scripts"></div>
+        </div>
+      </div>
+      <div class="pop-wrap">
+        <button type="button" class="ibtn sm" id="btn-strat" aria-haspopup="dialog" aria-expanded="false" aria-label="Estratégias" title="Estratégias"><span data-icon="strategy" data-size="15"></span></button>
+        <div class="popover ind-pop" id="strat-pop" role="dialog" aria-label="Estratégias" hidden>
+          <div class="ind-head">Estratégias <small>Backtest sobre o histórico; só simulação, nada é enviado.</small></div>
+          <div id="strat-list"></div>
+          <div id="strat-scripts"></div>
+          <div class="pf-entry"><button type="button" class="btn" id="btn-pf">Simulação de carteira (vários ativos, um só saldo)…</button></div>
+        </div>
+      </div>
+      <button type="button" class="ibtn sm" id="btn-script" aria-pressed="false" aria-label="Editor de scripts" title="Editor de scripts (código no estilo do Pine)"><span data-icon="code" data-size="15"></span></button>
+      <div class="pop-wrap flow-ctl">
+        <button type="button" class="ibtn sm" id="btn-flow" aria-pressed="true" aria-label="Mostrar ou ocultar o painel de fluxo" title="Painel de fluxo: Volume, CVD, Delta, Liq Δ"><span data-icon="table" data-size="15"></span></button>
+        <button type="button" class="ibtn sm flow-more" id="btn-flow-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="flow-pop" aria-label="Escolher as linhas do painel de fluxo" title="Linhas do painel"><span data-icon="chevronDown" data-size="12"></span></button>
+        <div class="popover ind-pop" id="flow-pop" role="dialog" aria-label="Painel de fluxo" hidden>
+          <div class="ind-head">Painel de fluxo <small>Valores em moeda de cotação; «—» = desconhecido (nunca estimado).</small></div>
+          <div id="flow-list"></div>
+        </div>
+      </div>
+      <button type="button" class="ibtn sm" id="btn-auto" aria-label="Escala de preço automática" title="Escala automática"><span data-icon="autoScale" data-size="15"></span></button>
+      <button type="button" class="ibtn sm" id="btn-shot" aria-label="Guardar imagem do gráfico" title="Guardar imagem (PNG)"><span data-icon="camera" data-size="15"></span></button>
+      <button type="button" class="ibtn sm" id="btn-focus" aria-label="Modo gráfico: esconder os painéis laterais" title="Modo gráfico (esconde mercados e livro)"><span data-icon="maximize" data-size="15"></span></button>
+      <button type="button" class="ibtn sm" id="btn-side" aria-pressed="true" aria-label="Mostrar ou ocultar o livro de ordens e o fluxo" title="Livro de ordens  ]"><span data-icon="panelRight" data-size="16"></span></button>
+    </div>
+
+    <div class="chart-wrap">
+      <div id="chart" role="img" aria-label="Gráfico de velas e volume do instrumento selecionado"></div>
+      <div class="legend-box"><div class="legend" id="legend" aria-live="off"></div><div class="legend legend-ind" id="legend-ind" aria-live="off"></div></div>
+      <button type="button" class="now-btn" id="btn-now" hidden><span data-icon="arrowToEnd" data-size="14"></span>Ir para agora</button>
+      <div class="overlay info" id="overlay" role="status"><div class="spin" aria-hidden="true"></div><p>A iniciar…</p></div>
+    </div>
+    <section class="flow-panel" id="flow-panel" aria-label="Fluxo: volume, CVD, delta e liquidações por vela" hidden>
+      <div class="flow-head" id="flow-head" aria-live="off"></div>
+      <div class="flow-body" id="flow-body"></div>
+    </section>
+    <section class="obfvg-panel" id="obfvg-panel" aria-label="OB/FVG: estado, eficácia, carteira e sinais" hidden>
+      <div class="ob-head" id="ob-head"></div>
+      <div class="ob-notes" id="ob-notes" hidden></div>
+      <div class="ob-tabs" id="ob-tabs" role="tablist" aria-label="Secções do painel do OB/FVG"></div>
+      <div class="ob-body" id="ob-body"></div>
+    </section>
+    <section class="obfvg-panel strat-panel" id="strat-panel" aria-label="Estratégia: desempenho e operações" hidden>
+      <div class="ob-head" id="st-head"></div>
+      <div class="ob-notes" id="st-notes" hidden></div>
+      <div class="ob-tabs" id="st-tabs" role="tablist" aria-label="Secções do painel da estratégia"></div>
+      <div class="ob-body" id="st-body"></div>
+    </section>
+    <section class="obfvg-panel script-panel" id="script-panel" aria-label="Editor de scripts" hidden>
+      <div class="sc-resize" id="sc-resize" role="separator" aria-orientation="horizontal" aria-label="Arrastar para mudar a altura do editor" title="Arrastar para mudar a altura"></div>
+      <div class="ob-head sc-head" id="sc-head"></div>
+      <div class="sc-add-pop" id="sc-add-pop" role="dialog" aria-label="Adicionar o script à app" hidden></div>
+      <div class="ob-tabs" id="sc-tabs" role="tablist" aria-label="Secções do editor de scripts"></div>
+      <div class="ob-body sc-body" id="sc-body">
+        <div class="sc-code" id="sc-code"><div class="sc-editor" id="sc-editor"></div><div class="sc-inputs" id="sc-inputs" aria-label="Entradas do script"></div></div>
+        <div class="sc-other" id="sc-other" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" aria-label="Livro de ordens e fluxo">
+    <section class="panel book" aria-label="Livro de ordens">
+      <div class="ph"><h2>Livro de ordens</h2>
+        <div class="seg sm" id="book-mode" role="group" aria-label="Vista do livro"><button type="button" data-mode="list" aria-pressed="true">Lista</button><button type="button" data-mode="depth" aria-pressed="false">Profundidade</button></div>
+      </div>
+      <div class="book-body mono" id="book-body" aria-live="off"></div>
+      <div class="depth-body" id="depth-body" hidden></div>
+      <div class="pf muted" id="book-meta"></div>
+    </section>
+    <section class="panel lower" aria-label="Transações, derivados e dados">
+      <div class="ph tabs-h"><div class="tabs" id="lower-tabs" role="tablist" aria-label="Painéis">
+        <button type="button" role="tab" data-tab="tape" aria-selected="true" id="t-tape" aria-controls="tab-tape">Negócios</button>
+        <button type="button" role="tab" data-tab="deriv" aria-selected="false" id="t-deriv" aria-controls="tab-deriv" data-derivs-only hidden>Derivados</button>
+        <button type="button" role="tab" data-tab="liq" aria-selected="false" id="t-liq" aria-controls="tab-liq" data-derivs-only hidden>Liquidações</button>
+        <button type="button" role="tab" data-tab="data" aria-selected="false" id="t-data" aria-controls="tab-data">Dados</button>
+      </div></div>
+      <div class="tabpanel" id="tab-tape" role="tabpanel" aria-labelledby="t-tape">
+        <div class="pf muted" id="tape-meta"></div>
+        <div class="trow head mono"><i></i><span>Hora</span><span>Preço</span><span>Qtd</span></div>
+        <ul class="tape mono" id="tape-body"></ul>
+      </div>
+      <div class="tabpanel" id="tab-deriv" role="tabpanel" aria-labelledby="t-deriv" hidden><dl class="kvs mono" id="deriv-body"></dl></div>
+      <div class="tabpanel" id="tab-liq" role="tabpanel" aria-labelledby="t-liq" hidden>
+        <div class="pf muted">cobertura parcial por desenho das exchanges</div>
+        <ul class="tape liq mono" id="liq-body"></ul>
+      </div>
+      <div class="tabpanel" id="tab-data" role="tabpanel" aria-labelledby="t-data" hidden><div id="cov-body" class="cov"></div></div>
+    </section>
+  </aside>
+  <footer class="statusbar">
+    <ul class="feeds" id="sb-feeds" aria-label="Estado das ligações de dados"></ul>
+    <span class="sb-source muted" id="sb-source"></span>
+    <span class="spacer"></span>
+    <span class="mcp" title="Servidor MCP local para o Claude Code e o Codex"><span data-icon="plug" data-size="13"></span>MCP <code>/mcp</code></span>
+    <span class="mono muted" id="sb-latency">— ms</span>
+    <span class="mono muted" id="sb-clock">--:--:-- UTC</span>
+  </footer>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="pal-backdrop" id="pal-backdrop"></div>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Pesquisa e comandos">
+    <div class="pal-in"><span data-icon="search" data-size="18"></span>
+      <input id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" placeholder="Pesquisar ativos em todas as exchanges ou escrever um comando…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd></div>
+    <ul id="pal-list" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+
+  <div class="pf-overlay" id="pf-overlay" hidden>
+    <section class="pf" id="pf" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+      <header class="pf-head"><h2 id="pf-title">Simulação de carteira</h2><span class="pf-sub" id="pf-sub">um só saldo para todos os ativos</span><span class="spacer"></span><button type="button" class="ibtn sm" id="pf-close" aria-label="Fechar a simulação de carteira" title="Fechar (Esc)">✕</button></header>
+      <div class="pf-body">
+        <aside class="pf-side" id="pf-side" aria-label="Lista de ativos e parâmetros"></aside>
+        <div class="pf-main"><div class="ob-tabs" id="pf-tabs" role="tablist" aria-label="Resultados da carteira"></div><div class="ob-body pf-res" id="pf-res" aria-live="polite"></div></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
